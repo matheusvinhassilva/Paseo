@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "roteiro": "node scripts/converter.ts dados/roteiro-madri.md dados/pontos-madri.csv dados/roteiro.json",
+    "roteiro": "node scripts/converter.ts dados/roteiro-madri.md dados/pontos-madri.csv dados/paradas-madri.csv dados/roteiro.json",
     "icones": "node scripts/icones.ts"
   },
   "dependencies": {

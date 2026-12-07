@@ -1,6 +1,6 @@
 // Formato do roteiro.json. O conversor (scripts/converter.ts) gera, o app lê.
 
-export const VERSAO_FORMATO = 2;
+export const VERSAO_FORMATO = 3;
 
 export type Periodo = "manha" | "tarde" | "noite";
 
@@ -10,6 +10,20 @@ export interface Ponto {
   lng: number;
   /** Horário escrito no CSV (ex.: "08:00", "J-2h", "noite"). */
   horario: string;
+}
+
+/** Lugar de uma linha do "No caminho" (dados/paradas-madri.csv), para a rota passar por ele. */
+export interface Parada {
+  nome: string;
+  lat: number;
+  lng: number;
+}
+
+export interface LinhaNoCaminho {
+  /** Texto em markdown de uma linha. */
+  texto: string;
+  /** null quando a linha não é um lugar (ex.: o doce típico, as lojas de espadas). */
+  parada: Parada | null;
 }
 
 export interface Detalhe {
@@ -32,7 +46,7 @@ export interface Item {
   /** Resto da linha depois do título, em markdown. */
   complemento: string;
   detalhes: Detalhe[];
-  noCaminho: string[];
+  noCaminho: LinhaNoCaminho[];
   pontos: Ponto[];
 }
 

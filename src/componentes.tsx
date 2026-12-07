@@ -2,10 +2,10 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import { IconeJogo, IconeEngrenagem, IconePino } from "./icones";
 import { ehJogo } from "./tema";
 import { fotoDoPonto, urlFoto } from "./fotos";
-import { urlRota } from "./mapas";
+import { urlRota, urlRotaPeloCaminho } from "./mapas";
 import { MdBloco, MdLinha } from "./md";
 import { rotuloHora } from "./tempo";
-import type { BlocoPeriodo, Item, Periodo, Ponto } from "./tipos";
+import type { BlocoPeriodo, Item, Parada, Periodo, Ponto } from "./tipos";
 
 export const PERIODOS: Record<Periodo, { nome: string; emoji: string }> = {
   manha: { nome: "Manhã", emoji: "☀️" },
@@ -69,7 +69,7 @@ export function Cabecalho({ titulo, sobre, selo, voltar, festa, escudo, children
 }
 
 /** Foto da atração (só as principais têm). `miniatura` é a versão quadrada da lista de pontos. */
-export function FotoDoPonto({ ponto, miniatura }: { ponto: Ponto; miniatura?: boolean }) {
+export function FotoDoPonto({ ponto, miniatura }: { ponto: Ponto | Parada; miniatura?: boolean }) {
   const foto = fotoDoPonto(ponto.nome);
   if (!foto)
     return miniatura ? (
@@ -103,10 +103,47 @@ function Hora({ item }: { item: Item }) {
   return rotulo ? <span className="item-hora">{rotulo.replace("–", " – ")}</span> : null;
 }
 
+const palavras = (texto: string) =>
+  new Set(
+    texto
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((p) => p.length > 2),
+  );
+
+/** O ponto que mais combina com o título do item (ex.: "Puerta del Sol" e não o Ratón Pérez do mesmo item); empate fica com o primeiro. */
+function pontoDoTitulo(item: Item, pontos: Ponto[]): Ponto | undefined {
+  const doTitulo = palavras(item.titulo);
+  let melhor: Ponto | undefined;
+  let comunsDoMelhor = -1;
+  for (const ponto of pontos) {
+    const comuns = [...palavras(ponto.nome)].filter((p) => doTitulo.has(p)).length;
+    if (comuns > comunsDoMelhor) [melhor, comunsDoMelhor] = [ponto, comuns];
+  }
+  return melhor;
+}
+
+/** Botão da rota a pé pelas paradas do "No caminho" até o lugar do item (ou até a última parada, se o item não tem ponto). */
+function BotaoCaminho({ item }: { item: Item }) {
+  const paradas = item.noCaminho.flatMap((l) => (l.parada ? [l.parada] : []));
+  const destino = pontoDoTitulo(item, item.pontos) ?? paradas.at(-1);
+  if (!destino || !paradas.some((p) => p.lat !== destino.lat || p.lng !== destino.lng)) return null;
+  return (
+    <a className="botao-mapa botao-caminho" href={urlRotaPeloCaminho(destino, paradas)} target="_blank" rel="noopener noreferrer">
+      <IconePino /> Ir pelo caminho
+    </a>
+  );
+}
+
 export function ItemCard({ item, estado }: { item: Item; estado?: EstadoItem }) {
   const [aberto, setAberto] = useState(estado === "agora");
   const temMais = item.detalhes.length > 0 || item.noCaminho.length > 0 || item.pontos.length > 0;
-  const pontoComFoto = item.pontos.find((p) => fotoDoPonto(p.nome));
+  const pontoComFoto = pontoDoTitulo(
+    item,
+    item.pontos.filter((p) => fotoDoPonto(p.nome)),
+  );
   const alternar = () => temMais && setAberto(!aberto);
 
   return (
@@ -157,12 +194,18 @@ export function ItemCard({ item, estado }: { item: Item; estado?: EstadoItem }) 
               <div className="no-caminho">
                 <h4>No caminho</h4>
                 <ul>
-                  {item.noCaminho.map((t, i) => (
+                  {item.noCaminho.map((linha, i) => (
                     <li key={i}>
-                      <MdLinha texto={t} />
+                      {linha.parada && fotoDoPonto(linha.parada.nome) ? (
+                        <FotoDoPonto ponto={linha.parada} miniatura />
+                      ) : (
+                        <span className="sem-foto" aria-hidden="true" />
+                      )}
+                      <MdLinha texto={linha.texto} />
                     </li>
                   ))}
                 </ul>
+                <BotaoCaminho item={item} />
               </div>
             )}
             {item.pontos.length > 0 && (

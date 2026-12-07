@@ -10,7 +10,7 @@ App simples de roteiro de viagem (PWA) para o Matheus e a Larissa usarem em Madr
 
 | Caminho | O que é |
 | --- | --- |
-| `dados/` | Roteiro (`roteiro-madri.md`), pontos (`pontos-madri.csv`) e o `roteiro.json` gerado. **Fora do git.** |
+| `dados/` | Roteiro (`roteiro-madri.md`), pontos (`pontos-madri.csv`), paradas do caminho (`paradas-madri.csv`) e o `roteiro.json` gerado. **Fora do git.** |
 | `scripts/converter.ts` | Converte o md + CSV no `roteiro.json`. |
 | `scripts/icones.ts` | Gera os ícones em `public/`. |
 | `src/` | O app (React). `tipos.ts` descreve o formato do JSON. |
@@ -22,17 +22,18 @@ Use o Node 26 do nvm (`nvm use`, por causa do `.nvmrc`).
 
 ```bash
 npm ci              # instala as dependências
-npm run roteiro     # gera dados/roteiro.json a partir do md e do CSV
+npm run roteiro     # gera dados/roteiro.json a partir do md e dos dois CSVs
 npm run dev         # app no navegador do Mac, com recarga automática
 npm run build       # confere os tipos e gera dist/
 ```
 
 ## Atualizar o roteiro
 
-1. Edite `dados/roteiro-madri.md` ou `dados/pontos-madri.csv`.
+1. Edite `dados/roteiro-madri.md`, `dados/pontos-madri.csv` ou `dados/paradas-madri.csv`.
 2. Rode `npm run roteiro`. O script mostra:
    - os pontos ligados **por aproximação** (confira se foram para o item certo);
-   - os pontos **sem item**, que aparecem só na lista "Pontos do dia".
+   - os pontos **sem item**, que aparecem só na lista "Pontos do dia";
+   - as linhas do "No caminho" que ficam **fora da rota** (não são lugar ou faltam no CSV de paradas).
 3. Mande `dados/roteiro.json` para os celulares (AirDrop, WhatsApp ou iCloud Drive).
 4. No app: **Ajustes › Importar roteiro.json**. O checklist marcado continua.
 
@@ -50,6 +51,14 @@ npm run build       # confere os tipos e gera dist/
 - As demais seções `## ...` (alertas, voo/hotel, orçamento etc.) são ignoradas pelo app.
 
 O CSV precisa das colunas `data,horario,nome,latitude,longitude` (o `tema_do_dia` é ignorado).
+
+### Paradas do caminho
+
+`dados/paradas-madri.csv` tem as colunas `chave,nome,latitude,longitude`. A `chave` é o primeiro termo em negrito da linha do "No caminho", igual ao markdown e sem os dois-pontos (ex.: `Casa de la Panadería`). Cada linha com parada ganha a miniatura da foto, e o card ganha o botão **Ir pelo caminho**: rota a pé no Google Maps até o lugar do item, passando pelas paradas na ordem do roteiro (até 9). O `nome` liga a parada à foto; para reaproveitar a foto de um ponto, use o mesmo nome do CSV de pontos.
+
+### Fotos
+
+Ficam em `public/fotos/`, do Wikimedia Commons (640×360, WebP), e a lista com os créditos em `src/fotos.ts`, pelo nome do ponto ou da parada. Elas são do site: o `roteiro.json` não muda por causa delas.
 
 ## Instalar nos celulares
 

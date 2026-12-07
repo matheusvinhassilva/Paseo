@@ -11,6 +11,7 @@ import {
   type Item,
   type ListaChecklist,
   type Periodo,
+  type Parada,
   type Ponto,
   type Roteiro,
 } from "../src/tipos.ts";
@@ -134,6 +135,29 @@ function lerPontos(texto: string): PontoCsv[] {
   });
 }
 
+interface ParadaCsv extends Parada {
+  chave: string;
+}
+
+/** Paradas do "No caminho": a chave é o primeiro termo em negrito da linha, como está no markdown. */
+function lerParadas(texto: string): ParadaCsv[] {
+  const [cabecalho, ...linhas] = lerCsv(texto);
+  const col = (nome: string) => {
+    const i = cabecalho.indexOf(nome);
+    if (i < 0) throw new Error(`CSV de paradas sem a coluna "${nome}"`);
+    return i;
+  };
+  const [cChave, cNome, cLat, cLng] = ["chave", "nome", "latitude", "longitude"].map(col);
+  return linhas.map((campos, n) => {
+    const lat = Number(campos[cLat]);
+    const lng = Number(campos[cLng]);
+    if (!campos[cChave]?.trim() || Number.isNaN(lat) || Number.isNaN(lng)) {
+      throw new Error(`CSV de paradas, linha ${n + 2}: chave ou coordenadas inválidas`);
+    }
+    return { chave: campos[cChave].trim(), nome: campos[cNome].trim(), lat, lng };
+  });
+}
+
 // ---------- itens do dia ----------
 
 function lerCabecalhoItem(texto: string, data: string, usados: Set<string>): Item {
@@ -212,14 +236,14 @@ function lerPeriodo(linhas: string[], data: string, usados: Set<string>, notas: 
       if (rotuloNoCaminho) {
         emNoCaminho = true;
         detalhe = null;
-        if (rotuloNoCaminho[1]) item.noCaminho.push(rotuloNoCaminho[1]);
+        if (rotuloNoCaminho[1]) item.noCaminho.push({ texto: rotuloNoCaminho[1], parada: null });
       } else {
         emNoCaminho = false;
         detalhe = { texto, sub: [] };
         item.detalhes.push(detalhe);
       }
     } else if (emNoCaminho) {
-      item.noCaminho.push(texto);
+      item.noCaminho.push({ texto, parada: null });
     } else if (detalhe) {
       detalhe.sub.push(texto);
     } else {
@@ -309,7 +333,7 @@ function emMinutos(hhmm: string): number {
 }
 
 function termosEmNegrito(item: Item): string[] {
-  const textos = [item.complemento, ...item.noCaminho, ...item.detalhes.flatMap((d) => [d.texto, ...d.sub])];
+  const textos = [item.complemento, ...item.noCaminho.map((l) => l.texto), ...item.detalhes.flatMap((d) => [d.texto, ...d.sub])];
   return textos
     .flatMap((t) => [...t.matchAll(/\*\*([^*]+)\*\*/g)].map((m) => normalizar(desescapar(m[1]))))
     .filter((t) => t.length >= 5);
@@ -371,9 +395,35 @@ function ligarPontos(dias: Dia[], pontos: PontoCsv[]): { avisos: string[]; aprox
   return { avisos, aproximados };
 }
 
+/** Primeiro termo em negrito da linha, sem os dois-pontos do fim (ex.: "**Casa de la Panadería:**"). */
+function chaveDaLinha(texto: string): string | null {
+  const m = texto.match(/\*\*([^*]+)\*\*/);
+  return m ? desescapar(m[1]).replace(/:$/, "").trim() : null;
+}
+
+/** Liga cada linha do "No caminho" à sua parada. Devolve as chaves em negrito que não estão no CSV de paradas. */
+function ligarParadas(dias: Dia[], paradas: ParadaCsv[]): string[] {
+  const porChave = new Map(paradas.map(({ chave, ...parada }) => [chave, parada]));
+  const semParada: string[] = [];
+  for (const dia of dias)
+    for (const bloco of dia.periodos)
+      for (const item of bloco.itens)
+        for (const linha of item.noCaminho) {
+          const chave = chaveDaLinha(linha.texto);
+          if (!chave) continue;
+          linha.parada = porChave.get(chave) ?? null;
+          if (!linha.parada) semParada.push(`${dia.data.slice(8)}/${dia.data.slice(5, 7)} ${item.titulo}: ${chave}`);
+        }
+  return semParada;
+}
+
 // ---------- principal ----------
 
-function converter(markdown: string, csv: string): { roteiro: Roteiro; avisos: string[]; aproximados: string[] } {
+function converter(
+  markdown: string,
+  csv: string,
+  csvParadas: string,
+): { roteiro: Roteiro; avisos: string[]; aproximados: string[]; semParada: string[] } {
   const linhas = markdown.replace(/\r\n/g, "\n").split("\n");
   const titulo = (linhas.find((l) => l.startsWith("# ")) ?? "# Roteiro").slice(2).trim();
   const ano = titulo.match(/(\d{4})/)?.[1];
@@ -398,6 +448,7 @@ function converter(markdown: string, csv: string): { roteiro: Roteiro; avisos: s
   if (!dias.length) throw new Error('Nenhum dia encontrado (esperado "### DD/MM (dia) — Título")');
 
   const { avisos, aproximados } = ligarPontos(dias, lerPontos(csv));
+  const semParada = ligarParadas(dias, lerParadas(csvParadas));
 
   return {
     roteiro: {
@@ -410,17 +461,22 @@ function converter(markdown: string, csv: string): { roteiro: Roteiro; avisos: s
     },
     avisos,
     aproximados,
+    semParada,
   };
 }
 
-const [arquivoMd, arquivoCsv, arquivoSaida] = process.argv.slice(2);
-if (!arquivoMd || !arquivoCsv || !arquivoSaida) {
-  console.error("Uso: node scripts/converter.ts <roteiro.md> <pontos.csv> <saida.json>");
+const [arquivoMd, arquivoCsv, arquivoParadas, arquivoSaida] = process.argv.slice(2);
+if (!arquivoMd || !arquivoCsv || !arquivoParadas || !arquivoSaida) {
+  console.error("Uso: node scripts/converter.ts <roteiro.md> <pontos.csv> <paradas.csv> <saida.json>");
   process.exit(1);
 }
 
 try {
-  const { roteiro, avisos, aproximados } = converter(readFileSync(arquivoMd, "utf8"), readFileSync(arquivoCsv, "utf8"));
+  const { roteiro, avisos, aproximados, semParada } = converter(
+    readFileSync(arquivoMd, "utf8"),
+    readFileSync(arquivoCsv, "utf8"),
+    readFileSync(arquivoParadas, "utf8"),
+  );
   writeFileSync(arquivoSaida, `${JSON.stringify(roteiro, null, 2)}\n`);
   const itens = roteiro.dias.reduce((t, d) => t + d.periodos.reduce((s, p) => s + p.itens.length, 0), 0);
   const marcaveis = roteiro.checklists.reduce((t, l) => t + l.grupos.reduce((s, g) => s + g.itens.length, 0), 0);
@@ -428,6 +484,10 @@ try {
   if (aproximados.length) {
     console.log(`\nPontos ligados por aproximação, confira (${aproximados.length}):`);
     for (const linha of aproximados) console.log(`  - ${linha}`);
+  }
+  if (semParada.length) {
+    console.log(`\nLinhas do "No caminho" que ficam fora da rota (não estão no CSV de paradas) (${semParada.length}):`);
+    for (const linha of semParada) console.log(`  - ${linha}`);
   }
   if (avisos.length) {
     console.log(`\nPontos do CSV que não casaram com um item (${avisos.length}):`);

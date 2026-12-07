@@ -489,7 +489,8 @@ h4 {
 .detalhe ul,
 .no-caminho ul {
   margin: 4px 0 0;
-  padding-left: 18px;
+  padding: 0;
+  list-style: none;
 }
 
 .no-caminho {
@@ -514,7 +515,27 @@ h4 {
 }
 
 .no-caminho li {
-  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.no-caminho .foto-miniatura {
+  width: 40px;
+  height: 40px;
+}
+
+/* Linha sem foto: um ponto no lugar da miniatura, para o texto ficar alinhado. */
+.no-caminho .sem-foto {
+  flex: none;
+  width: 40px;
+  height: 8px;
+  background: radial-gradient(circle, color-mix(in srgb, #1f4e8c 55%, var(--texto)) 3px, transparent 3.5px);
+}
+
+.botao-caminho {
+  margin-top: 4px;
 }
 
 .botoes-mapa {

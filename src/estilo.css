@@ -685,6 +685,11 @@ h4 {
   border-bottom: 1px solid var(--linha);
 }
 
+.lista-pontos li > span:not(.foto-miniatura) {
+  flex: 1;
+  min-width: 0;
+}
+
 .lista-pontos li:last-child {
   border-bottom: 0;
 }
@@ -695,6 +700,51 @@ h4 {
   color: var(--tema);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+/* ---------- fotos ---------- */
+
+.foto-ponto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tema) 14%, var(--cartao));
+}
+
+.foto-miniatura {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tema) 14%, var(--cartao));
+}
+
+.foto-miniatura.vazia {
+  display: grid;
+  place-items: center;
+  color: var(--tema);
+}
+
+.creditos summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.creditos ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--suave);
+}
+
+.creditos a {
+  color: var(--texto);
 }
 
 .navegar-dias {

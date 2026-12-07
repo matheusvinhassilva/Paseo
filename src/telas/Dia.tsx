@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { agendaDoDia } from "../agenda";
-import { BotaoMapa, Cabecalho, ComTema, ListaPeriodo, PERIODOS } from "../componentes";
+import { BotaoMapa, Cabecalho, ComTema, ListaPeriodo, PERIODOS, FotoDoPonto } from "../componentes";
 import { MdBloco } from "../md";
 import { ehAniversario, ehDiaDeJogo, temaDoDia } from "../tema";
 import { dataCurta, sobreODia, useAgora } from "../tempo";
@@ -60,6 +60,7 @@ export function Dia({ data }: { data: string }) {
           <ul className="lista-pontos">
             {dia.pontos.map((p) => (
               <li key={`${p.nome}-${p.horario}`}>
+                <FotoDoPonto ponto={p} miniatura />
                 <span>
                   <small>{p.horario}</small> {p.nome}
                 </span>

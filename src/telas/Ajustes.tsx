@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { apagarTudo, lerArquivoDeRoteiro } from "../armazenamento";
 import { Cabecalho } from "../componentes";
+import { FOTOS } from "../fotos";
 import type { Roteiro } from "../tipos";
 
 export function SeletorDeRoteiro({ aoImportar, rotulo }: { aoImportar: (roteiro: Roteiro) => void; rotulo: string }) {
@@ -52,6 +53,23 @@ export function Ajustes({ roteiro, aoImportar }: { roteiro: Roteiro | null; aoIm
           {roteiro ? `Atual: gerado em ${geradoEm}. Ao importar um novo, o checklist marcado continua.` : "Nenhum roteiro importado."}
         </p>
         <SeletorDeRoteiro aoImportar={aoImportar} rotulo="Importar roteiro.json" />
+      </section>
+
+      <section className="cartao">
+        <details className="creditos">
+          <summary>Créditos das fotos</summary>
+          <p className="ajuda">Fotos do Wikimedia Commons, reduzidas para o app.</p>
+          <ul>
+            {Object.entries(FOTOS).map(([nome, foto]) => (
+              <li key={nome}>
+                <a href={foto.fonte} target="_blank" rel="noopener noreferrer">
+                  {nome}
+                </a>
+                : {foto.autor}, {foto.licenca}
+              </li>
+            ))}
+          </ul>
+        </details>
       </section>
 
       <section className="cartao">

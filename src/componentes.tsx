@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { IconeJogo, IconeEngrenagem, IconePino } from "./icones";
 import { ehJogo } from "./tema";
+import { fotoDoPonto, urlFoto } from "./fotos";
 import { urlRota } from "./mapas";
 import { MdBloco, MdLinha } from "./md";
 import { rotuloHora } from "./tempo";
@@ -67,6 +68,28 @@ export function Cabecalho({ titulo, sobre, selo, voltar, festa, escudo, children
   );
 }
 
+/** Foto da atração (só as principais têm). `miniatura` é a versão quadrada da lista de pontos. */
+export function FotoDoPonto({ ponto, miniatura }: { ponto: Ponto; miniatura?: boolean }) {
+  const foto = fotoDoPonto(ponto.nome);
+  if (!foto)
+    return miniatura ? (
+      <span className="foto-miniatura vazia" aria-hidden="true">
+        <IconePino />
+      </span>
+    ) : null;
+  return (
+    <img
+      className={miniatura ? "foto-miniatura" : "foto-ponto"}
+      src={urlFoto(foto)}
+      alt={miniatura ? "" : ponto.nome}
+      width={640}
+      height={360}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+
 export function BotaoMapa({ ponto, compacto }: { ponto: Ponto; compacto?: boolean }) {
   return (
     <a className={`botao-mapa${compacto ? " compacto" : ""}`} href={urlRota(ponto)} target="_blank" rel="noopener noreferrer">
@@ -83,6 +106,7 @@ function Hora({ item }: { item: Item }) {
 export function ItemCard({ item, estado }: { item: Item; estado?: EstadoItem }) {
   const [aberto, setAberto] = useState(estado === "agora");
   const temMais = item.detalhes.length > 0 || item.noCaminho.length > 0 || item.pontos.length > 0;
+  const pontoComFoto = item.pontos.find((p) => fotoDoPonto(p.nome));
   const alternar = () => temMais && setAberto(!aberto);
 
   return (
@@ -114,6 +138,7 @@ export function ItemCard({ item, estado }: { item: Item; estado?: EstadoItem }) 
 
         {aberto && (
           <div className="item-corpo">
+            {pontoComFoto && <FotoDoPonto ponto={pontoComFoto} />}
             {item.detalhes.map((d, i) => (
               <div key={i} className="detalhe">
                 <MdLinha texto={d.texto} />

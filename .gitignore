@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+.claude/
+
+# Roteiro e dados pessoais: ficam só no Mac, nunca vão para o site nem para o git
+dados/

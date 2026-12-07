@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/fraunces";
 import { App } from "./App";
+import { iniciarAtualizacao } from "./atualizacao";
 import "./estilo.css";
 
 createRoot(document.getElementById("raiz")!).render(
@@ -9,3 +10,5 @@ createRoot(document.getElementById("raiz")!).render(
     <App />
   </StrictMode>,
 );
+
+iniciarAtualizacao();

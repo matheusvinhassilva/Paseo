@@ -47,7 +47,6 @@ export const FOTOS: Record<string, Foto> = {
   "Igreja dos Jesuítas (San Ildefonso)": { arquivo: "igreja-dos-jesuitas.webp", autor: "Javi Guerra Hernando", licenca: "CC BY-SA 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Toledo-Iglesia_de_los_Jesu%C3%ADtas_(San_Ildefonso)-1.jpg" },
   "Igreja de Santo Tomé": { arquivo: "igreja-de-santo-tome.webp", autor: "D.Rovchak", licenca: "CC BY-SA 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santo_Tom%C3%A9_en_Toledo.jpg" },
   "El Tigre (Chueca)": { arquivo: "el-tigre.webp", autor: "Zarateman", licenca: "CC0", fonte: "https://commons.wikimedia.org/wiki/File:Madrid_-_Plaza_de_Chueca_2.jpg" },
-  "Torres Kio": { arquivo: "torres-kio.webp", autor: "Fernando Losada Rodríguez", licenca: "CC BY-SA 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Puerta_de_Europa.001_-_Madrid.JPG" },
   "Nuevos Ministerios": { arquivo: "nuevos-ministerios.webp", autor: "Enrique Dans from Madrid (Spain).", licenca: "CC BY 2.0", fonte: "https://commons.wikimedia.org/wiki/File:Nuevos_Ministerios_(Madrid)_01.jpg" },
   "Casa Dani (Mercado de la Paz)": { arquivo: "casa-dani.webp", autor: "Zarateman", licenca: "CC0", fonte: "https://commons.wikimedia.org/wiki/File:Madrid_-_Mercado_de_la_Paz_02.jpg" },
   "Calle Serrano": { arquivo: "calle-serrano.webp", autor: "Javier Perez Montes", licenca: "CC BY-SA 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Navidad_-_Calle_de_Serrano_-_Madrid_-_01.jpg" },
@@ -80,7 +79,6 @@ export const FOTOS: Record<string, Foto> = {
   "Estátua de Felipe III": { arquivo: "estatua-de-felipe-iii.webp", autor: "Luis García (Zaqarbal)", licenca: "Public domain", fonte: "https://commons.wikimedia.org/wiki/File:Monumento_a_Felipe_III_(Madrid)_01.jpg" },
   "Arco de Cuchilleros": { arquivo: "arco-de-cuchilleros.webp", autor: "Tamorlan", licenca: "CC BY-SA 3.0", fonte: "https://commons.wikimedia.org/wiki/File:Arco_de_cuchilleros_-_2013.jpg" },
   "Alcázar de Toledo": { arquivo: "alcazar-de-toledo.webp", autor: "Carlos Delgado", licenca: "CC BY-SA 3.0 es", fonte: "https://commons.wikimedia.org/wiki/File:Alc%C3%A1zar_de_Toledo_-_01.jpg" },
-  "Obelisco de Calatrava": { arquivo: "obelisco-de-calatrava.webp", autor: "Guimir", licenca: "Public domain", fonte: "https://commons.wikimedia.org/wiki/File:Obelisco_calatrava.jpg" },
   "Museu Arqueológico Nacional": { arquivo: "museu-arqueologico-nacional.webp", autor: "J.L. De Diego", licenca: "Public domain", fonte: "https://commons.wikimedia.org/wiki/File:Museo_Arqueol%C3%B3gico_Nacional_de_Espa%C3%B1a_01.jpg" },
   "Palácio de Cristal": { arquivo: "palacio-de-cristal.webp", autor: "Carlos Delgado", licenca: "CC BY-SA 3.0", fonte: "https://commons.wikimedia.org/wiki/File:Palacio_de_Cristal_-_01.jpg" },
   "Fonte do Anjo Caído": { arquivo: "fonte-do-anjo-caido.webp", autor: "Fernando", licenca: "CC BY-SA 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Fuente_del_%C3%81ngel_Ca%C3%ADdo_2025.jpg" },
@@ -110,6 +108,7 @@ export const FOTOS: Record<string, Foto> = {
   "Jardim vertical do CaixaForum": { arquivo: "jardim-vertical-do-caixaforum.webp", autor: "Fernando", licenca: "CC BY-SA 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Caixaforum_Madrid_2024.jpg" },
   "Puerta del Alcázar": { arquivo: "puerta-del-alcazar.webp", autor: "Xemenendura", licenca: "CC BY-SA 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Puerta_del_Alcazar_muralla.jpg" },
   "Palacio de Longoria": { arquivo: "palacio-de-longoria.webp", autor: "Luis García (Zaqarbal)", licenca: "CC BY-SA 3.0", fonte: "https://commons.wikimedia.org/wiki/File:Palacio_Longoria_(Madrid)_16.jpg" },
+  "Las Rozas Village": { arquivo: "las-rozas-village.webp", autor: "jacilluch", licenca: "CC BY-SA 2.0", fonte: "https://commons.wikimedia.org/wiki/File:Restaurante_-_Las_Rozas_Village_-_Chic_outlet_shopping_(6926664573).jpg" },
 };
 
 export const fotoDoPonto = (nome: string): Foto | undefined => FOTOS[nome];

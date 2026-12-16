@@ -102,6 +102,14 @@ export const FOTOS: Record<string, Foto> = {
   "Barrio de las Letras": { arquivo: "barrio-de-las-letras.webp", autor: "Diario de Madrid", licenca: "CC BY 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Un_texto_de_Emilia_Pardo_Baz%C3%A1n_inicia_la_presencia_de_escritoras_en_el_recorrido_literario_del_barrio_de_Las_Letras_01.jpg" },
   "Plaza del Callao": { arquivo: "plaza-del-callao.webp", autor: "Tiia Monto", licenca: "CC BY-SA 3.0", fonte: "https://commons.wikimedia.org/wiki/File:Madrid_-_Plaza_del_Callao_in_night.jpg" },
   "Plaza de Chueca": { arquivo: "el-tigre.webp", autor: "Zarateman", licenca: "CC0", fonte: "https://commons.wikimedia.org/wiki/File:Madrid_-_Plaza_de_Chueca_2.jpg" },
+  "Librería San Ginés": { arquivo: "libreria-san-gines.webp", autor: "FDV", licenca: "CC BY 3.0", fonte: "https://commons.wikimedia.org/wiki/File:Libreria_San_Gines.jpg" },
+  "Puerta del Sol de Toledo": { arquivo: "puerta-del-sol-de-toledo.webp", autor: "Selbymay", licenca: "CC BY-SA 3.0", fonte: "https://commons.wikimedia.org/wiki/File:Toledo_-_Puerta_del_Sol_1.jpg" },
+  "Torre de San Esteban": { arquivo: "torre-de-san-esteban.webp", autor: "Rowanwindwhistler", licenca: "CC BY-SA 3.0", fonte: "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica-san-esteban-2-rectangular.jpg" },
+  "Congreso de los Diputados": { arquivo: "congreso-de-los-diputados.webp", autor: "Luis García (Zaqarbal)", licenca: "CC BY-SA 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Congreso_de_los_Diputados_(Espa%C3%B1a)_17.jpg" },
+  "Farmacia Juanse": { arquivo: "farmacia-juanse.webp", autor: "Tamorlan", licenca: "CC BY-SA 3.0", fonte: "https://commons.wikimedia.org/wiki/File:Farmacia_Juanse_(Madrid)-Fachada.jpg" },
+  "Jardim vertical do CaixaForum": { arquivo: "jardim-vertical-do-caixaforum.webp", autor: "Fernando", licenca: "CC BY-SA 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Caixaforum_Madrid_2024.jpg" },
+  "Puerta del Alcázar": { arquivo: "puerta-del-alcazar.webp", autor: "Xemenendura", licenca: "CC BY-SA 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Puerta_del_Alcazar_muralla.jpg" },
+  "Palacio de Longoria": { arquivo: "palacio-de-longoria.webp", autor: "Luis García (Zaqarbal)", licenca: "CC BY-SA 3.0", fonte: "https://commons.wikimedia.org/wiki/File:Palacio_Longoria_(Madrid)_16.jpg" },
 };
 
 export const fotoDoPonto = (nome: string): Foto | undefined => FOTOS[nome];

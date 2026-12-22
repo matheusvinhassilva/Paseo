@@ -109,6 +109,8 @@ export const FOTOS: Record<string, Foto> = {
   "Puerta del Alcázar": { arquivo: "puerta-del-alcazar.webp", autor: "Xemenendura", licenca: "CC BY-SA 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Puerta_del_Alcazar_muralla.jpg" },
   "Palacio de Longoria": { arquivo: "palacio-de-longoria.webp", autor: "Luis García (Zaqarbal)", licenca: "CC BY-SA 3.0", fonte: "https://commons.wikimedia.org/wiki/File:Palacio_Longoria_(Madrid)_16.jpg" },
   "Las Rozas Village": { arquivo: "las-rozas-village.webp", autor: "jacilluch", licenca: "CC BY-SA 2.0", fonte: "https://commons.wikimedia.org/wiki/File:Restaurante_-_Las_Rozas_Village_-_Chic_outlet_shopping_(6926664573).jpg" },
+  "Torres Kio": { arquivo: "torres-kio.webp", autor: "Fernando Losada Rodríguez", licenca: "CC BY-SA 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Puerta_de_Europa.001_-_Madrid.JPG" },
+  "Obelisco de Calatrava": { arquivo: "obelisco-de-calatrava.webp", autor: "Guimir", licenca: "Public domain", fonte: "https://commons.wikimedia.org/wiki/File:Obelisco_calatrava.jpg" },
 };
 
 export const fotoDoPonto = (nome: string): Foto | undefined => FOTOS[nome];

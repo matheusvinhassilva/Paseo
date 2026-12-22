@@ -110,6 +110,9 @@ export const FOTOS: Record<string, Foto> = {
   "Palacio de Longoria": { arquivo: "palacio-de-longoria.webp", autor: "Luis García (Zaqarbal)", licenca: "CC BY-SA 3.0", fonte: "https://commons.wikimedia.org/wiki/File:Palacio_Longoria_(Madrid)_16.jpg" },
   "Torres Kio": { arquivo: "torres-kio.webp", autor: "Fernando Losada Rodríguez", licenca: "CC BY-SA 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Puerta_de_Europa.001_-_Madrid.JPG" },
   "Obelisco de Calatrava": { arquivo: "obelisco-de-calatrava.webp", autor: "Guimir", licenca: "Public domain", fonte: "https://commons.wikimedia.org/wiki/File:Obelisco_calatrava.jpg" },
+  "Fnac de Callao": { arquivo: "fnac-de-callao.webp", autor: "Gonzopowers", licenca: "CC BY 2.0", fonte: "https://commons.wikimedia.org/wiki/File:Fnac_Callao_(2235867384).jpg" },
+  "MediaMarkt Plaza del Carmen": { arquivo: "mediamarkt-plaza-del-carmen.webp", autor: "Javier Perez Montes", licenca: "CC BY-SA 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Cine_Madrid_-_Plaza_del_Carmen_-_Madrid_01.jpg" },
+  "DJI Store Parquesur": { arquivo: "dji-store-parquesur.webp", autor: "Sammy pompon", licenca: "CC BY-SA 4.0", fonte: "https://commons.wikimedia.org/wiki/File:Lago_Parquesur.jpg" },
 };
 
 export const fotoDoPonto = (nome: string): Foto | undefined => FOTOS[nome];
